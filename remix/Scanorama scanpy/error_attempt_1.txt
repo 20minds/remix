@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/mnt/jump/jump/remix_20minds/executor.py", line 174, in run
+    execute_with_timeout(code)
+  File "/mnt/jump/jump/remix_20minds/executor.py", line 49, in inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/jump/jump/remix_20minds/executor.py", line 152, in execute_with_timeout
+    exec(
+  File "<string>", line 1, in <module>
+  File "<string>", line 71, in batch_effect_correction
+  File "/root/jump/.venv/lib/python3.12/site-packages/scanorama/scanorama.py", line 228, in correct_scanpy
+    [adata.X for adata in adatas],
+     ^^^^^^^
+AttributeError: 'numpy.ndarray' object has no attribute 'X'

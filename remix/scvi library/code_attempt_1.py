@@ -1,0 +1,70 @@
+import anndata as ad
+from typing import Dict, Any
+
+config = {}
+
+
+def batch_effect_correction(adata: ad.AnnData, config: Dict[str, Any] = config) -> ad.AnnData:
+    """
+    Batch effect correction using scvi-tools (SCVI model).
+    - Reads adata.X and uses adata.obs['batch'] for batch information.
+    - Returns a copy of the AnnData with a batch-integrated embedding stored in
+      adata.obsm['X_emb'] of shape (n_obs, n_latent).
+
+    Parameters:
+      adata: AnnData with .X (gene expression) and .obs['batch'] indicating batch
+      config: dictionary with optional keys:
+        - 'n_latent': int, number of latent dimensions to use (default 20)
+        - 'max_epochs': int, training epochs (default 400)
+        - 'seed' or 'random_seed': int, optional random seed (not strictly required)
+    """
+    # Work on a copy to avoid mutating the input inadvertently
+    adata = adata.copy()
+
+    if 'batch' not in adata.obs.columns:
+        raise ValueError("adata.obs must contain a 'batch' column for batch correction.")
+
+    # Read config with defaults
+    n_latent = int(config.get('n_latent', 20))
+    max_epochs = int(config.get('max_epochs', 400))
+    random_seed = config.get('seed', config.get('random_seed', None))
+
+    # Initialize scvi-tools and run SCVI
+    try:
+        import scvi
+        # Prepare data for scvi
+        scvi.data.setup_anndata(adata, batch_key='batch')
+        model = scvi.model.SCVI(adata, n_latent=n_latent)
+
+        # Optional: set seed if provided (scvi uses numpy RNG in some versions)
+        if random_seed is not None:
+            import numpy as np
+            np.random.seed(int(random_seed))
+
+        # Train the model
+        try:
+            model.train(max_epochs=max_epochs)
+        except TypeError:
+            # Some versions expect n_epochs argument name different
+            model.train(n_epochs=max_epochs)
+
+        # Get latent embeddings (n_obs x n_latent)
+        try:
+            emb = model.get_latents(adata)
+        except TypeError:
+            emb = model.get_latents()
+    except Exception as e:
+        raise RuntimeError(f"Batch correction with scvi-tools failed: {e}") from e
+
+    # Ensure embedding orientation is (n_obs, n_latent)
+    if emb.ndim != 2 or emb.shape[0] != adata.n_obs:
+        # Try transposing if necessary
+        if emb.ndim == 2 and emb.shape[1] == adata.n_obs:
+            emb = emb.T
+        else:
+            raise RuntimeError("Unexpected shape of embeddings from scvi-tools: {}".format(emb.shape))
+
+    # Store the integrated embedding in .obsm['X_emb'] as required
+    adata.obsm['X_emb'] = emb
+
+    return adata

@@ -1,0 +1,39 @@
+/root/jump/.venv/lib/python3.12/site-packages/scanpy/preprocessing/_simple.py:391: RuntimeWarning: invalid value encountered in log1p
+  np.log1p(x, out=x)
+
+Traceback (most recent call last):
+  File "/mnt/jump/jump/remix_20minds/executor.py", line 174, in run
+    execute_with_timeout(code)
+  File "/mnt/jump/jump/remix_20minds/executor.py", line 49, in inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/jump/jump/remix_20minds/executor.py", line 152, in execute_with_timeout
+    exec(
+  File "<string>", line 1, in <module>
+  File "<string>", line 66, in batch_effect_correction
+  File "/root/jump/.venv/lib/python3.12/site-packages/scanpy/preprocessing/_pca/__init__.py", line 349, in pca
+    x_pca = pca_.fit_transform(x)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/jump/.venv/lib/python3.12/site-packages/sklearn/utils/_set_output.py", line 316, in wrapped
+    data_to_wrap = f(self, X, *args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/jump/.venv/lib/python3.12/site-packages/sklearn/base.py", line 1336, in wrapper
+    return fit_method(estimator, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/jump/.venv/lib/python3.12/site-packages/sklearn/decomposition/_pca.py", line 466, in fit_transform
+    U, S, _, X, x_is_centered, xp = self._fit(X)
+                                    ^^^^^^^^^^^^
+  File "/root/jump/.venv/lib/python3.12/site-packages/sklearn/decomposition/_pca.py", line 503, in _fit
+    X = validate_data(
+        ^^^^^^^^^^^^^^
+  File "/root/jump/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 2902, in validate_data
+    out = check_array(X, input_name="X", **check_params)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/jump/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 1074, in check_array
+    _assert_all_finite(
+  File "/root/jump/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 133, in _assert_all_finite
+    _assert_all_finite_element_wise(
+  File "/root/jump/.venv/lib/python3.12/site-packages/sklearn/utils/validation.py", line 182, in _assert_all_finite_element_wise
+    raise ValueError(msg_err)
+ValueError: Input X contains NaN.
+PCA does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values

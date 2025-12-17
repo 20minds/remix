@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "score": 0.5289308325393279,
+  "all_scores": {
+    "NMI_cluster/label": 0.5425390666995575,
+    "ARI_cluster/label": 0.16112313039379136,
+    "ASW_label": 0.45691702514886856,
+    "ASW_label/batch": 0.8533247709274292,
+    "PCR_batch": NaN,
+    "cell_cycle_conservation": NaN,
+    "isolated_label_F1": 0.0948343307831393,
+    "isolated_label_silhouette": 0.5207318067550659,
+    "graph_conn": 0.8684462931530368,
+    "kBET": 0.27848148148148155,
+    "iLISI": 0.3917836740291322,
+    "cLISI": 0.9978857671380194,
+    "hvg_overlap": NaN,
+    "trajectory": NaN
+  },
+  "duration": 2616.225787639618,
+  "cpu_time": 27710.004716483,
+  "cpu_utilization": 66.19747053035131,
+  "peak_memory": 2182426624
+}
